@@ -33,6 +33,8 @@ namespace ExpensesTracker.Infrastructure
             services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<IDbTransactionManager, EfTransactionManager>();
 
+            services.AddScoped<IHouseholdInvitationRepository, HouseholdInvitationRepository>();
+
             return services;
         }
     }
