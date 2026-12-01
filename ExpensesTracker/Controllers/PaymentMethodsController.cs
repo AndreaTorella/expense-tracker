@@ -2,10 +2,12 @@
 using ExpensesTracker.Application.Models;
 using ExpensesTracker.Application.Services;
 using ExpensesTracker.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ExpensesTracker.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class PaymentMethodsController : ControllerBase

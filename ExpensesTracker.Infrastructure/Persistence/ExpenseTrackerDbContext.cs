@@ -14,6 +14,7 @@ namespace ExpensesTracker.Infrastructure.Persistence
         public DbSet<Category> Categories { get; set; }
         public DbSet<PaymentMethod> PaymentMethods { get; set; }
         public DbSet<Household> Households { get; set; }
+        public DbSet<HouseholdInvitation> HouseholdInvitations { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
