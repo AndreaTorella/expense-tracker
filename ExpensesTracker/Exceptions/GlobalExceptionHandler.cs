@@ -34,6 +34,18 @@ namespace ExpensesTracker.Exceptions
                     Detail = exception.Message
                 },
 
+                FluentValidation.ValidationException validationException =>
+                    new ValidationProblemDetails(
+                        validationException.Errors
+                            .GroupBy(x => x.PropertyName)
+                            .ToDictionary(
+                                group => group.Key,
+                                group => group.Select(x => x.ErrorMessage).ToArray()))
+                    {
+                        Status = StatusCodes.Status400BadRequest,
+                        Title = "Validation Failed"
+                    },
+
                 _ => new ProblemDetails
                 {
                     Status = StatusCodes.Status500InternalServerError,
