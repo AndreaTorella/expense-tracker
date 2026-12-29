@@ -35,6 +35,10 @@ builder.Services.AddScoped<
     IValidator<UpdateTransactionCommand>,
     UpdateTransactionCommandValidator>();
 
+builder.Services.AddScoped<
+    IValidator<CreateHouseholdInvitationCommand>,
+    CreateHouseholdInvitationCommandValidator>();
+
 builder.Services.AddScoped<ITransactionService>(serviceProvider =>
 {
     var transactionService =
@@ -59,6 +63,7 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IRegistrationService, RegistrationService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddScoped<IHouseholdInvitationService, HouseholdInvitationService>();
 
 var jwtKey = builder.Configuration["jwt:Key"] ?? throw new InvalidOperationException("JWT key is not configured");
 var jwtIssuer = builder.Configuration["jwt:Issuer"];

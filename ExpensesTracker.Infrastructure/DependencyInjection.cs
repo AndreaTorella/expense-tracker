@@ -28,12 +28,11 @@ namespace ExpensesTracker.Infrastructure
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<IPaymentMethodRepository, PaymentMethodRepository>();
             services.AddScoped<IHouseholdRepository, HouseholdRepository>();
+            services.AddScoped<IHouseholdInvitationRepository, HouseholdInvitationRepository>();
 
             services.AddScoped<IUserIdentityService, UserIdentityService>();
             services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<IDbTransactionManager, EfTransactionManager>();
-
-            services.AddScoped<IHouseholdInvitationRepository, HouseholdInvitationRepository>();
 
             return services;
         }
